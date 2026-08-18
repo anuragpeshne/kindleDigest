@@ -1,0 +1,70 @@
+# ── Kindle Digest Config ──────────────────────────────────────────
+
+sources:
+  hackernews:
+    enabled: true
+    num_stories: 15        # how many top HN stories to include
+    num_comments: 5         # top-level comments to pull per story
+
+  reddit:
+    enabled: true
+    subreddits:
+      - popular
+      - technology
+      - worldnews
+    num_stories: 15          # top-of-day posts PER subreddit (not split across all of them)
+    include_images: true     # pull thumbnail/preview image if the RSS entry has one
+    headline_only: false     # if true: only title + link — skip image/comment-count parsing too
+
+  # Any RSS-based outlet goes here — add, remove, or reorder freely.
+  # "name" is just a display label used as the story's source tag.
+  rss_sources:
+    - name: "BBC World"
+      enabled: true
+      url: "https://feeds.bbci.co.uk/news/world/rss.xml"
+      num_stories: 10
+
+    - name: "NPR"
+      enabled: true
+      url: "https://feeds.npr.org/1001/rss.xml"
+      num_stories: 10
+
+    - name: "Al Jazeera"
+      enabled: true
+      url: "https://www.aljazeera.com/xml/rss/all.xml"
+      num_stories: 10
+
+    - name: "CNBC"
+      enabled: true
+      url: "https://www.cnbc.com/id/10001147/device/rss/rss.xml"
+      num_stories: 10
+
+    - name: "ThePrint"
+      enabled: true
+      url: "https://theprint.in/feed/"
+      num_stories: 10
+
+    - name: "Indian Express"
+      enabled: true
+      url: "https://indianexpress.com/feed/"
+      num_stories: 10
+
+    # - name: "Mint"
+    #   enabled: false
+    #   url: "https://www.livemint.com/rss/news"
+    #   num_stories: 10
+
+pagination:
+  max_pages_per_story: 2     # hard cap — longer content gets clipped, not endlessly paginated
+  words_per_page: 350        # tuned to fit one Kindle browser screen without scrolling
+
+output:
+  dir: "./output"            # gets served by Caddy — point Caddy's root here
+  site_title: "Daily Digest"
+
+network:
+  user_agent: "Mozilla/5.0 (compatible; KindleDigestBot/1.0; +local script)"
+  request_timeout: 10
+
+logging:
+  level: "INFO"     # DEBUG shows per-story page counts too, INFO is the normal daily-run level
